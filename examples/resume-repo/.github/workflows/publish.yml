@@ -1,0 +1,25 @@
+name: Publish resume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Adam_Spaulding_Resume.docx"
+      - "Adam_Spaulding_Resume.pdf"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-resume
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: spauldia/resume-pipeline@v1
+        with:
+          site-token: ${{ secrets.SITE_TOKEN }}

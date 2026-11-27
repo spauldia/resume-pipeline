@@ -1,0 +1,31 @@
+name: Publish resume
+description: Check a Word resume and its PDF, then publish the resume page's text and the PDF to a website repo.
+
+inputs:
+  docx:
+    description: Path to the Word file in the calling repo.
+    default: Adam_Spaulding_Resume.docx
+  pdf:
+    description: Path to the PDF exported by Word.
+    default: Adam_Spaulding_Resume.pdf
+  site-repo:
+    description: Website repository to publish to, as owner/name.
+    default: spauldia/adammichaelspaulding.com
+  site-token:
+    description: Fine-grained token with read and write access to the website repo's contents.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.0
+    - name: Check and publish
+      shell: bash
+      env:
+        SITE_TOKEN: ${{ inputs.site-token }}
+        DOCX: ${{ inputs.docx }}
+        PDF: ${{ inputs.pdf }}
+        SITE_REPO: ${{ inputs.site-repo }}
+      run: |
+        uv run --project "$GITHUB_ACTION_PATH/pipeline" --frozen --no-dev \
+          resume-pipeline publish-site --docx "$DOCX" --pdf "$PDF" --site-repo "$SITE_REPO"

@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+pipeline/.venv/
+pipeline/build/
+pipeline/dist/
+pipeline/.pytest_cache/
+pipeline/.ruff_cache/
